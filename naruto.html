@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naruto — Taming the Nine-Tails</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%232c1710' stroke='%23ff8a47' stroke-width='2'/><circle cx='16' cy='16' r='5' fill='%23ff8a47'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-game theme-naruto" data-page="naruto">
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Shanks</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Big Bang</a>
+        <a href="onepiece.html">One Piece</a>
+        <a href="naruto.html" aria-current="page">Naruto</a>
+        <a href="blackclover.html">Black Clover</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="game-banner">
+      <div>
+        <h1>Naruto: Control the Nine-Tails</h1>
+        <p>Train your strength, unlock Kurama's chakra with Kushina, Minato &amp; Killer B, and stop Sasuke within 3 hours.</p>
+      </div>
+      <button id="nr-reset-btn" class="game-btn" type="button">Restart Story</button>
+    </div>
+
+    <div id="nr-ending-banner" class="ending-banner" hidden></div>
+
+    <!-- Shinobi Stats -->
+    <section class="stats-strip" aria-label="Naruto stats">
+      <div class="stat-box">
+        <span class="stat-label">Status</span>
+        <span id="nr-status" class="stat-value">Young Naruto</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Strength</span>
+        <span id="nr-strength" class="stat-value">1</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Location</span>
+        <span id="nr-location" class="stat-value">Leaf Village</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Fox Chakra</span>
+        <span id="nr-fox-pct" class="stat-value">0%</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Sasuke 3h Timer</span>
+        <span id="nr-timer" class="stat-value">3h 00m left</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Sasuke</span>
+        <span id="nr-sasuke" class="stat-value">At Gate</span>
+      </div>
+    </section>
+
+    <div class="game-layout">
+      <!-- Left Column: Mindscape Seal SVG + Training & Travel + Chakra Levels -->
+      <div>
+        <section class="game-panel">
+          <h2>Mindscape &amp; Eight-Trigrams Seal</h2>
+          <svg class="stage-svg" viewBox="0 0 540 190" role="img" aria-label="Naruto's inner seal and Kurama chakra">
+            <rect width="540" height="190" fill="#170c08" />
+            <!-- Glowing Kurama aura -->
+            <circle id="nr-aura" cx="270" cy="95" r="46" fill="#ff5e2b" opacity="0.28" />
+            <!-- Torii / Seal Gate -->
+            <rect x="200" y="34" width="140" height="118" rx="8" fill="none" stroke="#ffd166" stroke-width="3" />
+            <line x1="235" y1="34" x2="235" y2="152" stroke="#ffd166" stroke-width="2" opacity="0.6" />
+            <line x1="270" y1="34" x2="270" y2="152" stroke="#ffd166" stroke-width="2" opacity="0.6" />
+            <line x1="305" y1="34" x2="305" y2="152" stroke="#ffd166" stroke-width="2" opacity="0.6" />
+            <!-- Original stylized Nine-Tails silhouette & glowing eyes -->
+            <path d="M236 130 Q270 72 304 130 Z" fill="#b83b1d" />
+            <polygon points="244,88 256,64 264,86" fill="#d44d26" />
+            <polygon points="296,88 284,64 276,86" fill="#d44d26" />
+            <ellipse cx="258" cy="100" rx="5" ry="3" fill="#ffe169" />
+            <ellipse cx="282" cy="100" rx="5" ry="3" fill="#ffe169" />
+            <!-- Nine tail arcs radiating outward -->
+            <path d="M210 138 Q165 112 152 72 M214 142 Q155 138 134 108 M330 138 Q375 112 388 72 M326 142 Q385 138 406 108" fill="none" stroke="#ff7a3d" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+            <!-- Seal Talismans -->
+            <rect id="nr-seal-tag" x="256" y="42" width="28" height="38" rx="4" fill="#fff3d1" stroke="#b83737" stroke-width="2" />
+            <text id="nr-seal-text" x="270" y="65" text-anchor="middle" fill="#b83737" font-size="13" font-weight="700">SEAL</text>
+          </svg>
+
+          <div style="margin-top:0.75rem;">
+            <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:0.3rem;">
+              <span>Nine-Tails Chakra Mastery</span>
+              <span id="nr-mastery-label">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="nr-mastery-bar" class="progress-fill" style="background:linear-gradient(90deg,#ff5e2b,#ffd166);"></div>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top:0.85rem;">
+            <button id="nr-train-btn" class="game-btn is-gold" type="button">Train Strength (+1 Strength, 15m)</button>
+            <button id="nr-travel-btn" class="game-btn is-primary" type="button">Travel to Stone Village (30m)</button>
+            <button id="nr-killerb-btn" class="game-btn" type="button" hidden>Ask Killer B for Help (10m)</button>
+          </div>
+        </section>
+
+        <!-- Chakra Extraction Levels 1, 2, 3 & Final Seal Choice -->
+        <section class="game-panel">
+          <h2>Nine-Tails Control Stages</h2>
+          <div id="nr-stages-list" class="list-grid"></div>
+
+          <div id="nr-final-choice" class="clue-box" style="margin-top:0.85rem;" hidden>
+            <strong>Final Seal Chamber — Choose How to Claim Kurama's Full Power:</strong>
+            <div class="btn-row" style="margin-top:0.6rem;">
+              <button id="nr-option-a" class="game-btn is-danger" type="button">Option A: Forcibly Take Fox Chakra</button>
+              <button id="nr-option-b" class="game-btn is-gold" type="button">Option B: Befriend the Fox &amp; Remove Seal</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Shinobi Appearance, Mentors & Mission Log -->
+      <div>
+        <section class="game-panel">
+          <h2>Your Shinobi Look</h2>
+          <div class="character-card">
+            <svg class="char-svg" viewBox="0 0 140 150" role="img" aria-label="Portrait of Naruto">
+              <rect width="140" height="150" fill="#1a0f0a" />
+              <!-- Nine-Tails golden / crimson chakra aura -->
+              <circle id="nr-char-aura" cx="70" cy="76" r="54" fill="#ff7a3d" opacity="0.1" />
+              <!-- Tracksuit (orange & dark blue) -->
+              <path id="nr-char-jacket" d="M36 146 L44 92 Q70 84 96 92 L104 146 Z" fill="#f06d24" stroke="#201916" stroke-width="2" />
+              <path d="M52 91 L52 146 M88 91 L88 146" stroke="#22304a" stroke-width="6" />
+              <!-- Hokage White Cloak with Red Flames (unlocked at Hokage ending) -->
+              <g id="nr-char-hokage-cloak" hidden>
+                <path d="M30 146 L40 88 Q70 80 100 88 L110 146 Z" fill="#fbf9f2" stroke="#d94136" stroke-width="2" />
+                <path d="M34 146 L42 132 L50 146 L60 132 L70 146 L80 132 L90 146 L98 132 L106 146" fill="#d94136" />
+              </g>
+              <!-- Head & Spiky Blond Hair -->
+              <rect x="62" y="76" width="16" height="14" fill="#f7cfa6" />
+              <circle cx="70" cy="60" r="21" fill="#f7cfa6" stroke="#2a1c14" stroke-width="2" />
+              <polygon points="44,50 52,26 64,42 70,22 78,42 90,26 96,50" fill="#ffd15c" stroke="#8f6b18" stroke-width="1.6" />
+              <!-- Leaf Headband -->
+              <rect x="49" y="42" width="42" height="9" rx="2" fill="#23314d" />
+              <rect x="59" y="43" width="22" height="7" rx="1.5" fill="#c7d0dd" />
+              <!-- Eyes (change color with Kurama stage) -->
+              <circle id="nr-eye-l" cx="62" cy="60" r="2.8" fill="#2b6cb0" />
+              <circle id="nr-eye-r" cx="78" cy="60" r="2.8" fill="#2b6cb0" />
+              <!-- Whisker marks -->
+              <path d="M52 63h5M52 66h5M83 63h5M83 66h5" stroke="#5c4230" stroke-width="1.3" stroke-linecap="round" />
+              <path id="nr-char-mouth" d="M63 71 Q70 76 77 71" fill="none" stroke="#2a1c14" stroke-width="1.8" stroke-linecap="round" />
+              <!-- Hokage Hat (Hokage ending) -->
+              <g id="nr-char-hokage-hat" hidden>
+                <ellipse cx="70" cy="36" rx="32" ry="7" fill="#fbf9f2" stroke="#d94136" stroke-width="2" />
+                <path d="M54 36 L60 22 L80 22 L86 36 Z" fill="#d94136" />
+              </g>
+            </svg>
+            <div class="char-details">
+              <h3>Naruto Uzumaki</h3>
+              <span id="nr-char-rank" class="char-badge">Young Genin</span>
+              <p id="nr-char-look-desc">Orange tracksuit, Leaf headband, and the Nine-Tails sealed within.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="game-panel">
+          <h2>Mentors &amp; Bonds</h2>
+          <div id="nr-mentors-list" class="list-grid"></div>
+        </section>
+
+        <section class="game-panel">
+          <h2>Shinobi Scroll Log</h2>
+          <div id="nr-log" class="log-feed"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Shanks Anime Arcade · Naruto Mini-Game</p>
+      <p class="footer-secret" aria-live="polite"></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="naruto.js"></script>
+</body>
+</html>

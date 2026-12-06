@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Black Clover — Grimoire &amp; Devil Path</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23201536' stroke='%23b892ff' stroke-width='2'/><rect x='10' y='8' width='12' height='16' rx='2' fill='%23d0b8ff'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-game theme-blackclover" data-page="blackclover">
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Shanks</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Big Bang</a>
+        <a href="onepiece.html">One Piece</a>
+        <a href="naruto.html">Naruto</a>
+        <a href="blackclover.html" aria-current="page">Black Clover</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="game-banner">
+      <div>
+        <h1>Black Clover: Path to Wizard King</h1>
+        <p>Answer 10 hard trials to awaken your Clover Magic, inspect every magic class, and train to beat Julius.</p>
+      </div>
+      <div class="btn-row">
+        <button id="bc-tab-game" class="game-btn is-active" type="button">Adventure</button>
+        <button id="bc-tab-codex" class="game-btn" type="button">Magic Codex</button>
+        <button id="bc-tab-ctf" class="game-btn is-violet" type="button">ISFCR Flag</button>
+        <button id="bc-reset-btn" class="game-btn" type="button">New Life</button>
+      </div>
+    </div>
+
+    <!-- ISFCR Capture The Flag Tab (unlocks Mirror Magic) -->
+    <section id="bc-ctf-panel" class="game-panel quiz-panel" hidden>
+      <h2>ISFCR Capture The Flag — Unlock Mirror Magic</h2>
+      <p style="margin:0 0 0.55rem; color:#c8d6eb; font-size:0.93rem;">
+        Mirror Magic cannot be awakened from the 10 trials. To unlock it, inspect the page source code, find the
+        <strong>64-bit (Base64)</strong> encrypted flag enclosed in curly braces <code>{...}</code>,
+        <strong>decrypt (Base64-decode) it</strong>, and enter the decrypted flag below.
+      </p>
+      <div class="ctf-form">
+        <input id="bc-ctf-input" class="ctf-input" type="text" placeholder="Enter decrypted flag, e.g. ISFCR{...}" autocomplete="off">
+        <button id="bc-ctf-submit" class="game-btn is-gold" type="button">Submit Decrypted Flag</button>
+      </div>
+      <p id="bc-ctf-feedback" style="margin:0.75rem 0 0; font-size:0.9rem; font-weight:700;"></p>
+      <div id="bc-mirror-equip-wrap" style="margin-top:0.85rem;" hidden>
+        <button id="bc-equip-mirror-btn" class="game-btn is-primary" type="button">Equip Unlocked Mirror Magic &rarr;</button>
+      </div>
+    </section>
+
+    <!-- Hidden Base64-encrypted flag enclosed in curly braces -->
+    <!-- {SVNGQ1J7bWlycm9yX21hZ2ljX3VubG9ja2VkfQ==} -->
+
+    <!-- 10 Ultra-Hard Critical Questions (shown before starting Black Clover) -->
+    <section id="bc-quiz-panel" class="game-panel quiz-panel" hidden>
+      <div id="bc-quiz-progress" class="quiz-progress">Critical Trial 1 of 10</div>
+      <h2>Grimoire Awakening Trial</h2>
+      <p style="margin:0 0 0.85rem; color:#9db0cb; font-size:0.86rem;">
+        Note: Time Magic belongs solely to Wizard King Julius Novachrono—no other mage can awaken it here.
+      </p>
+      <p id="bc-quiz-question" class="quiz-question"></p>
+      <div id="bc-quiz-options" class="quiz-options"></div>
+    </section>
+
+    <!-- Magic Verdict & Full Magic Class Codex -->
+    <section id="bc-codex-panel" hidden>
+      <div id="bc-verdict-card" class="game-panel codex-verdict">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.75rem;">
+          <div>
+            <span id="bc-verdict-tier" class="tier-badge">Class</span>
+            <h2 id="bc-verdict-title" style="margin:0.35rem 0 0;">Your Awakened Magic</h2>
+          </div>
+          <button id="bc-start-adventure-btn" class="game-btn is-gold" type="button">Start Journey in Clover Kingdom &rarr;</button>
+        </div>
+
+        <p id="bc-verdict-why" style="margin:0 0 0.7rem; color:#f4efff;"></p>
+        <p id="bc-verdict-ability" style="margin:0 0 0.35rem; color:#9be7b5; font-size:0.93rem;"></p>
+        <p id="bc-verdict-weakness" style="margin:0; color:#ff9e9e; font-size:0.93rem;"></p>
+
+        <!-- "Do you want Time Magic?" -> leads to 4K Time Space -->
+        <div class="time-offer-box">
+          <div>
+            <strong style="display:block; font-size:1.05rem; color:#5eead4;">Do you want Time Magic?</strong>
+            <span style="font-size:0.88rem; color:#cbeeff;">Step into Julius Novachrono's Time Space to witness what true Time Magic looks like.</span>
+          </div>
+          <a class="game-btn is-primary" href="timespace.html" style="text-decoration:none;">Yes, Show Me Time Magic &rarr;</a>
+        </div>
+      </div>
+
+      <div class="game-panel">
+        <h2>All Available Magics &amp; Classes (Weak · Basic · Intermediate · Strong · Supreme)</h2>
+        <p style="margin:0 0 0.5rem; color:#b7c5da; font-size:0.88rem;">
+          Every Clover Kingdom magic attribute falls into one of five tiers. Your awakened magic is highlighted in gold.
+        </p>
+        <div id="bc-codex-grid" class="codex-grid"></div>
+      </div>
+    </section>
+
+    <!-- Main Black Clover Game Board -->
+    <div id="bc-game-board" hidden>
+      <div id="bc-ending-banner" class="ending-banner" hidden></div>
+
+      <!-- Mage Stats Strip -->
+      <section class="stats-strip" aria-label="Mage stats">
+        <div class="stat-box">
+          <span class="stat-label">Magic</span>
+          <span id="bc-magic-name" class="stat-value">Awakening</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Age</span>
+          <span id="bc-age" class="stat-value">5 yrs</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Status</span>
+          <span id="bc-status" class="stat-value">Beginner</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Grimoires</span>
+          <span id="bc-grimoires" class="stat-value">1</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Magic Power</span>
+          <span id="bc-power" class="stat-value">12</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Devil Magic</span>
+          <span id="bc-devil-magic" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Yul (Money)</span>
+          <span id="bc-yul" class="stat-value">150</span>
+        </div>
+      </section>
+
+      <div class="game-layout">
+        <!-- Left Column: Grimoire Training, Market, 6 Devil Caves & Julius -->
+        <div>
+          <section class="game-panel">
+            <h2>Your Grimoires &amp; Training</h2>
+            <svg class="stage-svg" viewBox="0 0 540 165" role="img" aria-label="Your Clover Kingdom grimoires">
+              <rect width="540" height="165" fill="#140e24" />
+              <!-- Grimoire 1 -->
+              <g id="bc-book-1">
+                <rect id="bc-book1-cover" x="130" y="28" width="94" height="114" rx="8" fill="#2d4c3e" stroke="#94c78a" stroke-width="3" />
+                <circle cx="177" cy="74" r="8" fill="#94c78a" />
+                <circle cx="166" cy="86" r="8" fill="#94c78a" />
+                <circle cx="188" cy="86" r="8" fill="#94c78a" />
+                <text x="177" y="126" text-anchor="middle" fill="#eef9f0" font-size="12" font-family="Fredoka, sans-serif">Grimoire I</text>
+              </g>
+              <!-- Grimoire 2 (Unlocked at Age 15) -->
+              <g id="bc-book-2" hidden>
+                <rect x="296" y="28" width="94" height="114" rx="8" fill="#3a2359" stroke="#d0b8ff" stroke-width="3" />
+                <circle cx="343" cy="70" r="7" fill="#d0b8ff" />
+                <circle cx="332" cy="81" r="7" fill="#d0b8ff" />
+                <circle cx="354" cy="81" r="7" fill="#d0b8ff" />
+                <circle cx="336" cy="94" r="7" fill="#ff6b8b" />
+                <circle cx="350" cy="94" r="7" fill="#ff6b8b" />
+                <text x="343" y="126" text-anchor="middle" fill="#f3ecff" font-size="12" font-family="Fredoka, sans-serif">Grimoire II</text>
+              </g>
+              <text id="bc-book2-locked" x="345" y="88" text-anchor="middle" fill="#897aa8" font-size="13" font-family="Nunito, sans-serif">2nd Grimoire unlocks at Age 15</text>
+            </svg>
+
+            <div style="margin-top:0.75rem;">
+              <div style="display:flex; justify-content:space-between; font-size:0.86rem; margin-bottom:0.3rem;">
+                <span id="bc-train-label">Grimoire I Growth</span>
+                <span id="bc-train-pct">0 / 100</span>
+              </div>
+              <div class="progress-track">
+                <div id="bc-train-bar" class="progress-fill" style="background:linear-gradient(90deg,#7c5cff,#ff6b8b);"></div>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top:0.85rem;">
+              <button id="bc-train-btn" class="game-btn is-violet" type="button">Train Magic (+Grow &amp; Age)</button>
+              <button id="bc-errand-btn" class="game-btn" type="button">Kingdom Errand (+60 Yul)</button>
+              <button id="bc-captain-crew-btn" class="game-btn is-gold" type="button" hidden>Form Magic Knight Squad</button>
+              <button id="bc-julius-btn" class="game-btn is-danger" type="button" hidden>Challenge Wizard King Julius!</button>
+            </div>
+          </section>
+
+          <!-- Spell Market (1 spell per grimoire) -->
+          <section class="game-panel">
+            <h2>Clover Spell Market (<span id="bc-spell-slots">0 / 1</span> bought)</h2>
+            <p style="margin:0 0 0.65rem; color:#b7c5da; font-size:0.86rem;">
+              Rule: You can buy 1 spell per grimoire you own. Reach Age 15 for your 2nd grimoire!
+            </p>
+            <div id="bc-market-list" class="list-grid"></div>
+          </section>
+
+          <!-- 6 Devil Caves -->
+          <section class="game-panel">
+            <h2>The 6 Devil Caves &amp; Contracts</h2>
+            <p id="bc-contracts-summary" style="margin:0 0 0.65rem; color:#d7c6ff; font-size:0.88rem;"></p>
+            <div id="bc-caves-tabs" class="btn-row" style="margin-bottom:0.75rem;"></div>
+            <div id="bc-caves-list" class="list-grid"></div>
+          </section>
+        </div>
+
+        <!-- Right Column: Mage Character Look, Clover Friends & Squad, Chronicle Log -->
+        <div>
+          <section class="game-panel">
+            <h2>Your Clover Mage Look</h2>
+            <div class="character-card">
+              <svg class="char-svg" viewBox="0 0 140 150" role="img" aria-label="Portrait of your Black Clover mage">
+                <rect width="140" height="150" fill="#120c22" />
+                <!-- Magic Attribute Aura -->
+                <circle id="bc-char-aura" cx="70" cy="76" r="54" fill="#b892ff" opacity="0.2" />
+                <!-- Devil Union Shadow Wing (Ultra-Strong Mage / Wizard King) -->
+                <path id="bc-char-wing" d="M72 95 L128 52 L116 92 L124 114 L76 112 Z" fill="#1d132e" stroke="#ff5d73" stroke-width="2" hidden />
+                <!-- Captain Mantle -->
+                <path id="bc-char-mantle" d="M28 146 L38 86 Q70 76 102 86 L112 146 Z" fill="#2b1e4a" stroke="#ffd166" stroke-width="2" hidden />
+                <!-- Mage Robe -->
+                <path id="bc-char-robe" d="M38 146 L46 90 Q70 84 94 90 L102 146 Z" fill="#2d4c3e" stroke="#181224" stroke-width="2" />
+                <path d="M58 90 L70 112 L82 90" fill="none" stroke="#ffd166" stroke-width="2" />
+                <!-- Head & Hair (colored dynamically by Magic Attribute) -->
+                <rect x="62" y="76" width="16" height="14" fill="#f5cfb0" />
+                <circle cx="70" cy="60" r="21" fill="#f5cfb0" stroke="#22192e" stroke-width="2" />
+                <path id="bc-char-hair" d="M46 60 Q48 32 70 33 Q92 32 94 60 Q85 45 70 48 Q55 45 46 60 Z" fill="#1e2433" stroke="#111" stroke-width="1.5" />
+                <!-- Devil Contract Horns (Ultra-Strong Mage+) -->
+                <g id="bc-char-horns" hidden>
+                  <path d="M52 44 Q42 28 48 18 Q53 30 58 40 Z" fill="#261830" stroke="#ff5d73" stroke-width="1.5" />
+                  <path d="M88 44 Q98 28 92 18 Q87 30 82 40 Z" fill="#261830" stroke="#ff5d73" stroke-width="1.5" />
+                </g>
+                <!-- Wizard King Crown -->
+                <polygon id="bc-char-crown" points="52,36 58,20 70,30 82,20 88,36" fill="#ffd166" stroke="#fff3d1" stroke-width="1.5" hidden />
+                <!-- Eyes & Headband/Sigil -->
+                <circle id="bc-char-eye-l" cx="62" cy="60" r="2.7" fill="#ffd166" />
+                <circle id="bc-char-eye-r" cx="78" cy="60" r="2.7" fill="#ffd166" />
+                <path d="M64 71 Q70 75 76 71" fill="none" stroke="#36241d" stroke-width="1.8" stroke-linecap="round" />
+                <!-- Floating Magic Sigil -->
+                <circle id="bc-char-sigil" cx="26" cy="34" r="10" fill="none" stroke="#d0b8ff" stroke-width="2" />
+                <circle id="bc-char-sigil-core" cx="26" cy="34" r="4" fill="#d0b8ff" />
+              </svg>
+              <div class="char-details">
+                <h3 id="bc-char-title">Clover Mage</h3>
+                <span id="bc-char-badge" class="char-badge">Beginner</span>
+                <p id="bc-char-look-desc">Your appearance evolves as you awaken your 2nd grimoire, become Captain, and forge devil contracts.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="game-panel">
+            <h2>Clover Kingdom People &amp; Squad</h2>
+            <p id="bc-squad-hint" style="margin:0 0 0.65rem; color:#b7c5da; font-size:0.86rem;">
+              Spend Yul or talk to Clover Kingdom characters to make friends—and recruit them once you're Captain!
+            </p>
+            <div id="bc-friends-list" class="list-grid"></div>
+          </section>
+
+          <section class="game-panel">
+            <h2>Grimoire Chronicle</h2>
+            <div id="bc-log" class="log-feed"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Shanks Anime Arcade · Black Clover Mini-Game</p>
+      <p class="footer-secret" aria-live="polite"></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="blackclover.js"></script>
+</body>
+</html>

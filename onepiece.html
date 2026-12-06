@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One Piece — Voyage to the Grand Line</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23091729' stroke='%23ffd166' stroke-width='2'/><path d='M7 18h18M11 18c0-5 2-8 5-8s5 3 5 8' fill='%23e6b655'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-game theme-onepiece" data-page="onepiece">
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Shanks</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Big Bang</a>
+        <a href="onepiece.html" aria-current="page">One Piece</a>
+        <a href="naruto.html">Naruto</a>
+        <a href="blackclover.html">Black Clover</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="game-main">
+    <div class="game-banner">
+      <div>
+        <h1>One Piece: Voyage to the Grand Line</h1>
+        <p>Start on Luffy's tiny boat in East Blue, recruit your crew, upgrade your ship, and conquer all 4 Blues.</p>
+      </div>
+      <button id="op-reset-btn" class="game-btn" type="button">New Voyage</button>
+    </div>
+
+    <div id="op-ending-banner" class="ending-banner" hidden></div>
+
+    <!-- Player Stats -->
+    <section class="stats-strip" aria-label="Pirate stats">
+      <div class="stat-box">
+        <span class="stat-label">Luffy HP</span>
+        <span id="op-hp" class="stat-value">100 / 100</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Power</span>
+        <span id="op-atk" class="stat-value">14</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Beli</span>
+        <span id="op-beli" class="stat-value">100</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Ship Stage</span>
+        <span id="op-ship-name" class="stat-value">Small Dinghy</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Crew</span>
+        <span id="op-crew-count" class="stat-value">1 (Luffy)</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Blues Cleared</span>
+        <span id="op-blues-count" class="stat-value">0 / 4</span>
+      </div>
+    </section>
+
+    <div class="game-layout">
+      <!-- Left Column: Ship Visual, 4 Seas Map, Battle -->
+      <div>
+        <section class="game-panel">
+          <h2>Your Ship &amp; Horizon</h2>
+          <!-- Original SVG ship that visibly upgrades across 4 stages -->
+          <svg id="op-ship-svg" class="stage-svg" viewBox="0 0 540 210" role="img" aria-label="Luffy's ship on the sea">
+            <rect width="540" height="210" fill="#0d2642" />
+            <circle cx="465" cy="48" r="24" fill="#ffd166" opacity="0.85" />
+            <path d="M0 158 Q65 148 135 158 T270 158 T405 158 T540 158 L540 210 L0 210 Z" fill="#175285" />
+            <path d="M0 172 Q90 164 180 172 T360 172 T540 172 L540 210 L0 210 Z" fill="#11406b" />
+            <!-- Stage 0: Small Sailor Boat -->
+            <g id="ship-stage-0">
+              <path d="M210 155 L315 155 L298 175 L226 175 Z" fill="#9c6644" stroke="#fff3d1" stroke-width="2" />
+              <line x1="262" y1="155" x2="262" y2="96" stroke="#ddb892" stroke-width="4" />
+              <polygon points="264,100 302,135 264,145" fill="#f8f9fa" stroke="#fff3d1" stroke-width="1.5" />
+              <!-- Luffy straw-hat figure -->
+              <circle cx="242" cy="144" r="6" fill="#ffd6a5" />
+              <path d="M233 141h18M236 141c0-4 12-4 12 0" stroke="#ffd166" stroke-width="2.5" fill="none" />
+            </g>
+            <!-- Stage 1: Sturdy Sloop -->
+            <g id="ship-stage-1" hidden>
+              <path d="M180 152 L355 152 L332 178 L200 178 Z" fill="#8b5a3c" stroke="#fff3d1" stroke-width="2" />
+              <line x1="242" y1="152" x2="242" y2="76" stroke="#ddb892" stroke-width="4" />
+              <line x1="296" y1="152" x2="296" y2="92" stroke="#ddb892" stroke-width="3.5" />
+              <polygon points="244,80 290,115 244,138" fill="#f8f9fa" />
+              <polygon points="298,96 334,126 298,142" fill="#e9ecef" />
+              <circle cx="220" cy="142" r="6" fill="#ffd6a5" />
+              <path d="M211 139h18" stroke="#ffd166" stroke-width="2.5" />
+            </g>
+            <!-- Stage 2: Going Merry (Caravel) -->
+            <g id="ship-stage-2" hidden>
+              <path d="M150 148 L385 148 L360 182 L174 182 Z" fill="#a46b46" stroke="#fff3d1" stroke-width="2.5" />
+              <rect x="165" y="132" width="60" height="16" fill="#8b5a3c" stroke="#fff3d1" stroke-width="1.5" />
+              <line x1="268" y1="148" x2="268" y2="54" stroke="#e6ccb2" stroke-width="5" />
+              <rect x="234" y="66" width="76" height="58" rx="4" fill="#fbf9f2" stroke="#24382a" stroke-width="2" />
+              <circle cx="272" cy="95" r="14" fill="none" stroke="#d94e34" stroke-width="3" />
+              <!-- Original friendly figurehead -->
+              <circle cx="386" cy="142" r="11" fill="#fbf9f2" stroke="#fff3d1" stroke-width="2" />
+              <circle cx="389" cy="140" r="2" fill="#111" />
+            </g>
+            <!-- Stage 3: Grand Line Ready Ship -->
+            <g id="ship-stage-3" hidden>
+              <path d="M122 146 L418 146 L388 184 L152 184 Z" fill="#8d5533" stroke="#ffd166" stroke-width="2.5" />
+              <rect x="142" y="124" width="72" height="22" fill="#6f4126" stroke="#ffd166" stroke-width="1.8" />
+              <line x1="242" y1="146" x2="242" y2="48" stroke="#f2dcc2" stroke-width="5" />
+              <line x1="322" y1="146" x2="322" y2="58" stroke="#f2dcc2" stroke-width="4.5" />
+              <rect x="205" y="60" width="78" height="60" rx="5" fill="#fffdf6" stroke="#ffd166" stroke-width="2" />
+              <rect x="292" y="70" width="64" height="50" rx="5" fill="#fffdf6" stroke="#ffd166" stroke-width="2" />
+              <circle cx="244" cy="90" r="15" fill="none" stroke="#d94e34" stroke-width="3" />
+              <circle cx="420" cy="138" r="12" fill="#ffd166" stroke="#fff3d1" stroke-width="2" />
+              <polygon points="242,36 270,44 242,52" fill="#d94e34" />
+            </g>
+          </svg>
+
+          <div class="btn-row" style="margin-top:0.8rem;">
+            <button id="op-upgrade-btn" class="game-btn is-gold" type="button">Upgrade Ship</button>
+            <button id="op-rest-btn" class="game-btn" type="button">Eat Meat (Heal HP)</button>
+            <button id="op-grandline-btn" class="game-btn is-primary" type="button" hidden>Sail Up Reverse Mountain &rarr; Grand Line!</button>
+          </div>
+        </section>
+
+        <!-- 4 Sea Regions -->
+        <section class="game-panel">
+          <h2>The Four Blues</h2>
+          <div id="op-regions-row" class="btn-row" style="margin-bottom:0.8rem;"></div>
+          <div id="op-islands-list" class="list-grid"></div>
+        </section>
+
+        <!-- Active Combat Panel -->
+        <section id="op-battle-panel" class="game-panel" hidden>
+          <h2 id="op-enemy-name">Battle!</h2>
+          <p id="op-enemy-desc" style="margin:0 0 0.6rem; color:#b9c7dc; font-size:0.9rem;"></p>
+          <div class="progress-track" style="margin-bottom:0.75rem;">
+            <div id="op-enemy-hp-bar" class="progress-fill" style="background:linear-gradient(90deg,#ff6b6b,#ffd166);"></div>
+          </div>
+          <p id="op-enemy-hp-text" style="margin:0 0 0.75rem; font-size:0.86rem;"></p>
+          <div id="op-skills-row" class="btn-row"></div>
+        </section>
+      </div>
+
+      <!-- Right Column: Character Appearance, Crew & Clues, Adventure Log -->
+      <div>
+        <section class="game-panel">
+          <h2>Your Pirate Look</h2>
+          <div class="character-card">
+            <svg class="char-svg" viewBox="0 0 140 150" role="img" aria-label="Portrait of Monkey D. Luffy">
+              <rect width="140" height="150" fill="#0d223b" />
+              <!-- Grand Line / Power aura -->
+              <circle id="op-char-aura" cx="70" cy="78" r="52" fill="#ffd166" opacity="0.08" />
+              <!-- Captain Coat (appears as crew & ship grow) -->
+              <path id="op-char-coat" d="M26 146 L36 86 Q70 76 104 86 L114 146 Z" fill="#181c28" stroke="#ffd166" stroke-width="2" hidden />
+              <!-- Red Pirate Vest -->
+              <path d="M40 146 L46 92 Q70 86 94 92 L100 146 Z" fill="#d94136" stroke="#221" stroke-width="2" />
+              <rect x="44" y="132" width="52" height="14" fill="#ffd166" />
+              <!-- Neck & Head -->
+              <rect x="62" y="76" width="16" height="14" fill="#f6c79c" />
+              <circle cx="70" cy="60" r="22" fill="#f6c79c" stroke="#2a1d15" stroke-width="2" />
+              <!-- Black spiky hair -->
+              <path d="M46 56 Q52 38 70 40 Q88 38 94 56 Q86 46 70 48 Q54 46 46 56 Z" fill="#1c1f29" />
+              <!-- Eyes, Scar & Grin -->
+              <circle cx="62" cy="60" r="2.6" fill="#1c1f29" />
+              <circle cx="78" cy="60" r="2.6" fill="#1c1f29" />
+              <path d="M58 67 L64 67" stroke="#b83737" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M62 72 Q70 78 78 72" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" />
+              <!-- Straw Hat with Red Band -->
+              <ellipse cx="70" cy="40" rx="34" ry="8" fill="#ecc15a" stroke="#5a3e1b" stroke-width="2" />
+              <path d="M50 38 C52 20 88 20 90 38 Z" fill="#ecc15a" stroke="#5a3e1b" stroke-width="2" />
+              <path d="M51 34 Q70 38 89 34" fill="none" stroke="#d94136" stroke-width="4" />
+            </svg>
+            <div class="char-details">
+              <h3>Monkey D. Luffy</h3>
+              <span id="op-char-rank" class="char-badge">East Blue Rookie</span>
+              <p id="op-char-look-desc">Wearing his signature straw hat &amp; red vest on a tiny boat.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="game-panel">
+          <h2>Pirate Crew &amp; Clues</h2>
+          <div id="op-clue-box" class="clue-box"></div>
+          <div id="op-crew-list" class="list-grid"></div>
+        </section>
+
+        <section class="game-panel">
+          <h2>Captain's Log</h2>
+          <div id="op-log" class="log-feed"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Shanks Anime Arcade · One Piece: East Blue to Grand Line</p>
+      <p class="footer-secret" aria-live="polite"></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="onepiece.js"></script>
+</body>
+</html>
