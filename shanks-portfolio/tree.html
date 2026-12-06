@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shanks — The Tree</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%232c5e3b'/><path d='M16 24V12M16 14c-5-1-7-5-6-8 4 0 7 3 6 8zm0 2c5-1 7-4 7-7-4 0-7 2-7 7z' fill='%2394c78a' stroke='%23fbf9f2' stroke-width='1.5' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-nature" data-page="tree">
+  <!-- Shared top navigation -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Shanks</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="tree.html" aria-current="page">Tree</a>
+        <a href="about.html">About</a>
+        <a href="experiments.html">Experiments</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="page-intro">
+      <h1>Welcome to the Tree</h1>
+      <p>
+        I'm a fresher learning in the open—pick a branch to explore what I'm building.
+        Every page you visit grows a new leaf right here.
+      </p>
+    </section>
+
+    <!-- Small growth meter backed by localStorage -->
+    <section class="growth-meter-card" aria-label="Tree growth progress">
+      <div class="growth-meter-top">
+        <span class="growth-title">Tree Growth</span>
+        <span id="growth-count" class="growth-count">1 / 5 leaves</span>
+      </div>
+      <div class="growth-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1" id="growth-progressbar">
+        <div class="growth-bar-fill" id="growth-bar-fill"></div>
+      </div>
+      <p class="growth-hint" id="growth-hint">Visit About, Experiments, and Contact to help it bloom.</p>
+    </section>
+
+    <!-- Original hand-crafted SVG tree with clickable branches -->
+    <section class="tree-stage" aria-label="Interactive portfolio tree">
+      <svg class="tree-svg" viewBox="0 0 600 420" role="img" aria-labelledby="tree-svg-title">
+        <title id="tree-svg-title">An illustrated tree whose branches link to About, Experiments, and Contact</title>
+
+        <!-- Warm morning sun and soft hill -->
+        <circle cx="485" cy="86" r="34" fill="#f2cf78" opacity="0.7" />
+        <circle cx="485" cy="86" r="46" fill="#f2cf78" opacity="0.22" />
+        <path d="M 40 392 Q 300 342 560 392 Z" fill="#dce6cf" />
+        <path d="M 95 392 Q 300 356 505 392 Z" fill="#c7d8b5" />
+
+        <!-- Main trunk and primary branches -->
+        <g stroke="#24382a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Trunk -->
+          <path d="M 278 378 Q 284 310 282 250 Q 280 205 292 162 L 314 162 Q 318 215 316 260 Q 318 320 330 378 Z" fill="#8b6248" />
+          <!-- Left branch -> About -->
+          <path d="M 285 256 Q 225 225 148 214 L 154 198 Q 230 206 290 236 Z" fill="#8b6248" />
+          <!-- Upper-right branch -> Experiments -->
+          <path d="M 308 205 Q 368 158 446 142 L 452 158 Q 378 176 314 222 Z" fill="#8b6248" />
+          <!-- Lower-right branch -> Contact -->
+          <path d="M 314 275 Q 382 272 448 286 L 444 301 Q 382 290 315 292 Z" fill="#8b6248" />
+        </g>
+
+        <!-- Growth Layer 1: Tree visited (top starter canopy) -->
+        <g class="growth-node leaf-sway" data-growth-page="tree">
+          <circle cx="302" cy="134" r="38" fill="#5da06b" stroke="#24382a" stroke-width="3" />
+          <circle cx="272" cy="150" r="24" fill="#94c78a" stroke="#24382a" stroke-width="2.5" />
+          <circle cx="332" cy="152" r="22" fill="#4e8c57" stroke="#24382a" stroke-width="2.5" />
+        </g>
+
+        <!-- Growth Layer 2: Big Bang visited (golden star-buds around canopy) -->
+        <g class="growth-node" data-growth-page="bigbang">
+          <path d="M 254 106 L 258 116 L 268 120 L 258 124 L 254 134 L 250 124 L 240 120 L 250 116 Z" fill="#e0a43b" stroke="#24382a" stroke-width="2" />
+          <path d="M 356 110 L 359 117 L 366 120 L 359 123 L 356 130 L 353 123 L 346 120 L 353 117 Z" fill="#f4c95d" stroke="#24382a" stroke-width="2" />
+          <circle cx="302" cy="84" r="6" fill="#f4c95d" stroke="#24382a" stroke-width="2" />
+        </g>
+
+        <!-- Growth Layer 3: About visited (extra left twig & fresh leaves) -->
+        <g class="growth-node leaf-sway" data-growth-page="about">
+          <path d="M 212 214 Q 192 175 162 152" fill="none" stroke="#24382a" stroke-width="4" stroke-linecap="round" />
+          <ellipse cx="152" cy="144" rx="20" ry="11" transform="rotate(-25 152 144)" fill="#7ec87b" stroke="#24382a" stroke-width="2.5" />
+          <ellipse cx="186" cy="166" rx="16" ry="9" transform="rotate(18 186 166)" fill="#5da06b" stroke="#24382a" stroke-width="2.5" />
+          <ellipse cx="122" cy="212" rx="18" ry="10" transform="rotate(-12 122 212)" fill="#94c78a" stroke="#24382a" stroke-width="2.5" />
+        </g>
+
+        <!-- Growth Layer 4: Experiments visited (upper canopy twig + tiny paper glider) -->
+        <g class="growth-node leaf-sway" data-growth-page="experiments">
+          <path d="M 382 162 Q 400 120 424 102" fill="none" stroke="#24382a" stroke-width="4" stroke-linecap="round" />
+          <ellipse cx="428" cy="96" rx="18" ry="10" transform="rotate(-20 428 96)" fill="#5da06b" stroke="#24382a" stroke-width="2.5" />
+          <ellipse cx="458" cy="134" rx="16" ry="9" transform="rotate(24 458 134)" fill="#94c78a" stroke="#24382a" stroke-width="2.5" />
+          <!-- Tiny original paper plane / glider perched near experiments -->
+          <polygon points="398,108 420,98 408,118" fill="#fbf9f2" stroke="#24382a" stroke-width="2" stroke-linejoin="round" />
+        </g>
+
+        <!-- Growth Layer 5: Contact visited (warm terracotta "final leaf" blossom) -->
+        <g class="growth-node leaf-sway" data-growth-page="contact">
+          <path d="M 392 284 Q 422 256 458 250" fill="none" stroke="#24382a" stroke-width="3.5" stroke-linecap="round" />
+          <ellipse cx="468" cy="248" rx="19" ry="11" transform="rotate(-15 468 248)" fill="#cf6236" stroke="#24382a" stroke-width="2.5" />
+          <ellipse cx="468" cy="296" rx="15" ry="9" transform="rotate(22 468 296)" fill="#e0a43b" stroke="#24382a" stroke-width="2.5" />
+        </g>
+
+        <!-- Clickable Branch Link Badges -->
+        <a href="about.html" class="tree-branch-link">
+          <rect x="64" y="186" width="112" height="40" rx="20" fill="#fbf9f2" stroke="#24382a" stroke-width="2.5" />
+          <text x="120" y="212" text-anchor="middle" class="tree-link-label">About</text>
+        </a>
+
+        <a href="experiments.html" class="tree-branch-link">
+          <rect x="424" y="128" width="136" height="40" rx="20" fill="#fbf9f2" stroke="#24382a" stroke-width="2.5" />
+          <text x="492" y="154" text-anchor="middle" class="tree-link-label">Experiments</text>
+        </a>
+
+        <a href="contact.html" class="tree-branch-link">
+          <rect x="424" y="272" width="118" height="40" rx="20" fill="#fbf9f2" stroke="#24382a" stroke-width="2.5" />
+          <text x="483" y="298" text-anchor="middle" class="tree-link-label">Contact</text>
+        </a>
+      </svg>
+
+      <!-- Tiny legend under the tree for mobile clarity -->
+      <p class="tree-caption">
+        Tap a branch badge above—or <a href="index.html">replay the Big Bang</a>.
+      </p>
+    </section>
+  </main>
+
+  <!-- Shared footer -->
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Shanks · Built with plain HTML, CSS &amp; JS</p>
+      <p class="footer-secret" aria-live="polite"></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

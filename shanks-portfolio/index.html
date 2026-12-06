@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shanks — Anime Universe Hub</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23070b14' stroke='%237cc6ff' stroke-width='2'/><circle cx='16' cy='16' r='4' fill='%23fff3d1'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-space" data-page="bigbang">
+  <!-- Fullscreen 3D-perspective sci-fi Big Bang & deep space canvas -->
+  <canvas id="bigbang-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle top navigation -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Shanks</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="onepiece.html">One Piece</a>
+        <a href="naruto.html">Naruto</a>
+        <a href="blackclover.html">Black Clover</a>
+        <a href="tree.html">Tree</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="space-stage">
+    <!-- Phase 1: Singularity trigger before Big Bang detonation -->
+    <div id="singularity-prompt" class="singularity-prompt">
+      <button id="begin-btn" class="begin-button" type="button" aria-label="Ignite the Big Bang">
+        <span class="singularity-core" aria-hidden="true">
+          <span class="singularity-ring"></span>
+        </span>
+        <span class="begin-label">click to ignite the big bang</span>
+      </button>
+    </div>
+
+    <!-- Cinematic telemetry readout & skip control shown only while Big Bang plays -->
+    <div id="bang-hud" class="bang-hud" hidden>
+      <p id="bang-telemetry" class="bang-telemetry">SINGULARITY COMPRESSING...</p>
+      <button id="skip-bang-btn" class="replay-link" type="button">Skip Intro</button>
+    </div>
+
+    <!-- Phase 2: Revealed after the cosmic Big Bang settles -->
+    <section id="portal-hub" class="portal-hub" aria-label="Choose an anime mini-game" hidden>
+      <p class="portal-eyebrow">Universe Born · Choose Your World</p>
+      <h1 class="portal-title">Three Worlds Emerge</h1>
+      <p class="portal-subtitle">Pick an anime adventure to begin your journey.</p>
+
+      <div class="portal-grid">
+        <!-- 1. One Piece -->
+        <a class="portal-card portal-onepiece" href="onepiece.html">
+          <svg class="portal-emblem" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="27" fill="rgba(255,204,92,0.14)" stroke="#ffd166" stroke-width="2" />
+            <!-- Original straw-hat & compass wave emblem -->
+            <path d="M12 36h40" stroke="#ffd166" stroke-width="3" stroke-linecap="round" />
+            <path d="M20 36c0-9 5-15 12-15s12 6 12 15" fill="#e6b655" stroke="#fff3d1" stroke-width="2" />
+            <path d="M21 31h22" stroke="#d94e34" stroke-width="3.5" />
+            <path d="M16 46q8-5 16 0t16 0" fill="none" stroke="#64c7ff" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+          <span class="portal-num">01</span>
+          <h2>One Piece</h2>
+          <p>Sail from East Blue to the Grand Line, upgrade your ship, and rescue Zoro.</p>
+          <span class="portal-cta">Set Sail &rarr;</span>
+        </a>
+
+        <!-- 2. Naruto -->
+        <a class="portal-card portal-naruto" href="naruto.html">
+          <svg class="portal-emblem" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="27" fill="rgba(255,123,59,0.14)" stroke="#ff8a47" stroke-width="2" />
+            <!-- Original spiral seal & nine-tails flame motif -->
+            <path d="M32 32c0-4 4-6 7-4 4 2 4 9-1 12-7 4-15-1-16-9-1-10 8-17 18-15" fill="none" stroke="#ff9f59" stroke-width="2.8" stroke-linecap="round" />
+            <path d="M19 46c3-5 7-4 9-10M45 46c-3-5-7-4-9-10" fill="none" stroke="#ff5c39" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <span class="portal-num">02</span>
+          <h2>Naruto</h2>
+          <p>Train to tame the Nine-Tails, stop Sasuke in 3 hours, and become Hokage.</p>
+          <span class="portal-cta">Channel Chakra &rarr;</span>
+        </a>
+
+        <!-- 3. Black Clover -->
+        <a class="portal-card portal-clover" href="blackclover.html">
+          <svg class="portal-emblem" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="27" fill="rgba(167,120,255,0.14)" stroke="#b892ff" stroke-width="2" />
+            <!-- Original grimoire & 5-leaf silhouette -->
+            <rect x="20" y="16" width="24" height="32" rx="3" fill="#231c38" stroke="#d0b8ff" stroke-width="2" />
+            <circle cx="32" cy="28" r="3.5" fill="#d0b8ff" />
+            <circle cx="27" cy="32" r="3.5" fill="#d0b8ff" />
+            <circle cx="37" cy="32" r="3.5" fill="#d0b8ff" />
+            <circle cx="29" cy="37" r="3.5" fill="#ff5d73" />
+            <circle cx="35" cy="37" r="3.5" fill="#ff5d73" />
+          </svg>
+          <span class="portal-num">03</span>
+          <h2>Black Clover</h2>
+          <p>Grow 2 grimoires from age 5, hunt 6 devil caves, and defeat Julius.</p>
+          <span class="portal-cta">Open Grimoire &rarr;</span>
+        </a>
+      </div>
+
+      <button id="replay-bang-btn" class="replay-link" type="button">Replay Big Bang</button>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-inner">
+      <p class="footer-note">Shanks Anime Arcade · Plain HTML, CSS &amp; JS</p>
+      <p class="footer-secret" aria-live="polite"></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
