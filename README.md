@@ -19,7 +19,7 @@ A plain **HTML, CSS, and JavaScript** anime mini-game website (zero frameworks, 
 Open Command Prompt inside `C:\Users\sahan\.gemini\antigravity\scratch\shanks-portfolio`:
 
 ```bat
-cd /d "C:\Users\sahan\.gemini\antigravity\scratch\shanks-portfolio"
+.shanks-portfolio"
 python -m http.server 8000
 ```
 
