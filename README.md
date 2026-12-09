@@ -16,7 +16,7 @@ A plain **HTML, CSS, and JavaScript** anime mini-game website (zero frameworks, 
 
 ## How to Run Locally
 
-Open Command Prompt inside `C:\Users\sahan\.gemini\antigravity\scratch\shanks-portfolio`:
+Open Command Prompt inside `.\shanks-portfolio`:
 
 ```bat
 .shanks-portfolio"
